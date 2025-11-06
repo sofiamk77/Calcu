@@ -1,0 +1,123 @@
+
+:root {
+  --background: linear-gradient(135deg, #faa2da, #7072f7);
+  --calc-bg: #ffffffcc;
+  --text-color: #000;
+  --button-bg: #f4ecf1;
+  --button-hover: #8bceeb;
+}
+
+[data-theme="dark"] {
+  --background: linear-gradient(135deg, #232526, #414345);
+  --calc-bg: #2a2929;
+  --text-color: #f1f1f1;
+  --button-bg: #676666;
+  --button-hover: #666;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--text-color);
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+.theme-container {
+  position: absolute;
+  top: 1em;
+  right: 1em;
+}
+
+#theme-toggle {
+  padding: 0.5em 1em;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background-color: var(--button-bg);
+  color: var(--text-color);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+#theme-toggle:hover {
+  background-color: var(--button-hover);
+}
+
+.calculator {
+  background-color: var(--calc-bg);
+  backdrop-filter: blur(10px);
+  padding: 2em;
+  border-radius: 1.5em;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  max-width: 400px;
+  transition: transform 0.2s ease;
+}
+
+.calculator:hover {
+  transform: scale(1.02);
+}
+
+.calculator input {
+  width: 90%;
+  height: 3em;
+  text-align: right;
+  margin-bottom: 1em;
+  font-size: 1.5em;
+  padding: 0.5em;
+  border: none;
+  border-radius: 0.5em;
+  background-color: #f7f9fb;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+  color: var(--text-color);
+}
+
+.calculator button {
+  width: 22%;
+  aspect-ratio: 1 / 1;
+  font-size: 1.2em;
+  margin: 2%;
+  border: none;
+  border-radius: 0.8em;
+  background-color: var(--button-bg);
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.calculator button:hover {
+  background-color: var(--button-hover);
+  transform: scale(1.05);
+}
+
+button[onclick*="calculateResult"] {
+  background-color: #9284f9;
+  color: white;
+}
+button[onclick*="calculateSquareRoot"],
+button[onclick*="appendToDisplay('^')"] {
+  background-color: #f68dc5;
+  color: white;
+}
+button[onclick*="clearDisplay"] {
+  background-color: #75b5ff;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .calculator {
+    padding: 1.5em;
+  }
+  .calculator input {
+    font-size: 1.2em;
+  }
+  .calculator button {
+    font-size: 1em;
+    margin: 1.5%;
+  }
+}
